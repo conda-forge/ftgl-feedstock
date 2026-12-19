@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Enable bash strict mode
-# http://redsymbol.net/articles/unofficial-bash-strict-mode/
 set -ex
 
-cmake ${CMAKE_ARGS} -DCMAKE_INSTALL_PREFIX=${PREFIX} -DCMAKE_BUILD_TYPE=Release -S . -B build 
+# CMAKE_POLICY_VERSION_MINIMUM: upstream asks for CMake 2.8, which CMake 4 rejects
+cmake ${CMAKE_ARGS} -GNinja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+  -DBUILD_SHARED_LIBS=ON \
+  -S . -B build
 
 cmake --build build
-
 cmake --install build

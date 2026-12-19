@@ -9,7 +9,12 @@ Package license: MIT
 
 Summary: Use Freetype2 to simplify rendering fonts in OpenGL applications
 
-FTGL is a free cross-platform Open Source C++ library that uses Freetype2 to simplify rendering fonts in OpenGL applications. FTGL supports bitmaps, pixmaps, texture maps, outlines, polygon mesh, and extruded polygon rendering modes.
+Development: https://github.com/frankheckenbach/ftgl
+
+FTGL is a free cross-platform Open Source C++ library that uses Freetype2
+to simplify rendering fonts in OpenGL applications. FTGL supports bitmaps,
+pixmaps, texture maps, outlines, polygon mesh, and extruded polygon
+rendering modes.
 
 Current build status
 ====================
