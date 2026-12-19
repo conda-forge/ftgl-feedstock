@@ -1,0 +1,18 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -118,13 +118,13 @@
+ 
+ 
+ ADD_LIBRARY(ftgl ${libftgl_la_SOURCES} ${ftgl_headers} ${ftglyph_sources} ${ftfont_sources} ${ftlayout_sources})
+-TARGET_LINK_LIBRARIES(ftgl
++TARGET_LINK_LIBRARIES(ftgl PRIVATE
+ 	${FREETYPE_LIBRARIES}
+ 	${OPENGL_LIBRARIES}
+ )
+ 
+ IF(NOT BUILD_SHARED_LIBS)
+-	TARGET_LINK_LIBRARIES(ftgl ${OPENGL_LIBRARIES})
++	TARGET_LINK_LIBRARIES(ftgl PRIVATE ${OPENGL_LIBRARIES})
+ ENDIF()
+ 
+ SET_TARGET_PROPERTIES(

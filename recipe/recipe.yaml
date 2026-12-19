@@ -1,0 +1,89 @@
+schema_version: 1
+
+context:
+  name: ftgl
+  version: "2.4.0"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/frankheckenbach/ftgl/archive/v${{ version }}.tar.gz
+  sha256: aa97da1c3442a8fd3941037655df18016d70b5266381c81d81e8b5335f196ea8
+  patches:
+    - cmake_fix_2.4.1.patch
+    # FreeType 2.13.3 made FT_Outline::tags unsigned char
+    - freetype_unsigned_tags.patch
+    # Keep absolute paths of build-time libraries (e.g. the macOS SDK) out of the exported CMake targets
+    - private_link_libraries.patch
+
+build:
+  number: 2
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - ninja
+  host:
+    - freetype
+    - if: linux
+      then:
+        - libgl-devel
+        - libglu
+  run:
+    # Public headers include ft2build.h
+    - freetype
+  run_exports:
+    - ${{ pin_subpackage('ftgl', upper_bound='x.x.x') }}
+
+tests:
+  - package_contents:
+      include:
+        - FTGL/ftgl.h
+      lib:
+        - ftgl
+  - files:
+      recipe:
+        - test/
+    requirements:
+      run:
+        - ${{ compiler('cxx') }}
+        - cmake
+        - ninja
+        - if: linux
+          then:
+            - libgl-devel
+            - libglu
+    script:
+      - if: unix
+        then:
+          - cmake ${CMAKE_ARGS} -GNinja -S test -B build
+          - cmake --build build
+          - ./build/ftgl_test
+        else:
+          - cmake %CMAKE_ARGS% -GNinja -S test -B build
+          - if errorlevel 1 exit 1
+          - cmake --build build
+          - if errorlevel 1 exit 1
+          - build\ftgl_test.exe
+
+about:
+  license: MIT
+  license_file: COPYING
+  summary: Use Freetype2 to simplify rendering fonts in OpenGL applications
+  description: |
+    FTGL is a free cross-platform Open Source C++ library that uses Freetype2
+    to simplify rendering fonts in OpenGL applications. FTGL supports bitmaps,
+    pixmaps, texture maps, outlines, polygon mesh, and extruded polygon
+    rendering modes.
+  homepage: https://github.com/frankheckenbach/ftgl
+  repository: https://github.com/frankheckenbach/ftgl
+
+extra:
+  recipe-maintainers:
+    - henryiii
+    - chrisburr
